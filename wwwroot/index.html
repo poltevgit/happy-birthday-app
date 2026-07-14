@@ -1,0 +1,685 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday - Именинники</title>
+    <style>
+        /* ===== БАЗА ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== ЗАГОЛОВОК ===== */
+        .header {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+            .header h1 {
+                font-size: 48px;
+                font-weight: 800;
+                background: linear-gradient(45deg, #e74c3c, #f39c12, #2ecc71, #3498db);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-shadow: none;
+                letter-spacing: 2px;
+            }
+
+            .header p {
+                color: #555;
+                font-size: 18px;
+                margin-top: 8px;
+                -webkit-text-fill-color: #555;
+            }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        .nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+            .nav button {
+                padding: 12px 28px;
+                border: none;
+                border-radius: 50px;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                color: #333;
+                cursor: pointer;
+                font-size: 15px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            }
+
+                .nav button:hover {
+                    transform: translateY(-3px) scale(1.03);
+                    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                    background: rgba(255, 255, 255, 0.95);
+                }
+
+                .nav button.active {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+                }
+
+                    .nav button.active:hover {
+                        transform: translateY(-3px) scale(1.03);
+                        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+                    }
+
+        /* ===== КАРТОЧКА ИМЕНИННИКА ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+        .card-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            background: #ecf0f1;
+        }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .card-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .card-birthdate {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .card-id {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-top: 2px;
+        }
+
+        .card-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+            .card-badge.green {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            }
+
+            .card-badge.orange {
+                background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            }
+
+        .card-delete {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: none;
+            border-radius: 12px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+            .card-delete:hover {
+                background: #e74c3c;
+                color: white;
+                transform: scale(1.05);
+            }
+
+        /* ===== ФОРМЫ ===== */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .forms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+            .form-card:hover {
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+
+            .form-card h3 {
+                font-size: 18px;
+                color: #2c3e50;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+            .form-row input,
+            .form-row select {
+                flex: 1;
+                min-width: 150px;
+                padding: 12px 16px;
+                border: 2px solid rgba(0,0,0,0.08);
+                border-radius: 14px;
+                font-size: 14px;
+                transition: 0.3s;
+                background: rgba(255,255,255,0.6);
+                outline: none;
+            }
+
+                .form-row input:focus {
+                    border-color: #667eea;
+                    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+                    background: white;
+                }
+
+                .form-row input[type="file"] {
+                    padding: 10px;
+                    border: 2px dashed rgba(0,0,0,0.1);
+                }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(56, 239, 125, 0.4);
+            }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(253, 160, 133, 0.3);
+        }
+
+            .btn-warning:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(253, 160, 133, 0.4);
+            }
+
+        /* ===== СОСТОЯНИЯ ===== */
+        .loading, .no-data, .error {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 18px;
+            color: #7f8c8d;
+            background: rgba(255,255,255,0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .error {
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+        }
+
+        .no-data {
+            color: #95a5a6;
+        }
+
+        .loading {
+            color: #3498db;
+        }
+
+        .emoji-big {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+            .card:nth-child(2) {
+                animation-delay: 0.05s;
+            }
+
+            .card:nth-child(3) {
+                animation-delay: 0.10s;
+            }
+
+            .card:nth-child(4) {
+                animation-delay: 0.15s;
+            }
+
+            .card:nth-child(5) {
+                animation-delay: 0.20s;
+            }
+
+        /* ===== ПОДВАЛ ===== */
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .card {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .card-info {
+                text-align: center;
+            }
+
+            .card-delete {
+                width: 100%;
+            }
+
+            .nav button {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+
+            .form-row input {
+                min-width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ШАПКА -->
+        <div class="header">
+            <h1>🎂 Happy Birthday</h1>
+            <p>Все именинники в одном месте</p>
+        </div>
+
+        <!-- НАВИГАЦИЯ -->
+        <div class="nav">
+            <button class="active" data-filter="all" onclick="loadAll()">📋 Все</button>
+            <button data-filter="today" onclick="loadToday()">🎉 Сегодня</button>
+            <button data-filter="upcoming" onclick="loadUpcoming()">📅 Ближайшие 7 дней</button>
+            <button data-filter="next" onclick="loadNext()">⭐ Следующий</button>
+        </div>
+
+        <!-- ФОРМЫ -->
+        <div class="forms-grid">
+
+            <!-- Добавить -->
+            <div class="form-card">
+                <h3>➕ Добавить именинника</h3>
+                <div class="form-row">
+                    <input type="text" id="newName" placeholder="Имя, фамилия">
+                    <input type="date" id="newBirthDate">
+                    <button class="btn btn-success" onclick="addPerson()">Добавить</button>
+                </div>
+            </div>
+
+            <!-- Загрузить фото -->
+            <div class="form-card">
+                <h3>📸 Загрузить фото</h3>
+                <div class="form-row">
+                    <input type="number" id="photoPersonId" placeholder="ID именинника" style="min-width:120px;">
+                    <input type="file" id="photoFile" accept="image/*">
+                    <button class="btn btn-warning" onclick="uploadPhoto()">Загрузить</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- РЕЗУЛЬТАТ -->
+        <div id="result"></div>
+
+        <!-- ПОДВАЛ -->
+        <div class="footer">
+            🎂 С днём рождения! &nbsp;|&nbsp; ⚡ Сделано с ❤️
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5204/api/Persons';
+
+        // ===== ЗАГРУЗКА =====
+        async function loadAll() {
+            setActive('all');
+            showLoading();
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                renderCards(data);
+            } catch (e) {
+                showError(e.message);
+            }
+        }
+
+        async function loadToday() {
+            setActive('today');
+            showLoading();
+            try {
+                const res = await fetch(`${API_URL}/today`);
+                const data = await res.json();
+                if (!data || data.length === 0) {
+                    document.getElementById('result').innerHTML = `
+                            <div class="no-data">
+                                <span class="emoji-big">🎉</span>
+                                Сегодня никто не родился
+                            </div>
+                        `;
+                } else {
+                    renderCards(data);
+                }
+            } catch (e) {
+                showError(e.message);
+            }
+        }
+
+        async function loadUpcoming() {
+            setActive('upcoming');
+            showLoading();
+            try {
+                const res = await fetch(`${API_URL}/upcoming?days=7`);
+                const data = await res.json();
+                if (!data || data.length === 0) {
+                    document.getElementById('result').innerHTML = `
+                            <div class="no-data">
+                                <span class="emoji-big">📅</span>
+                                В ближайшие 7 дней ДР нет
+                            </div>
+                        `;
+                } else {
+                    renderCards(data);
+                }
+            } catch (e) {
+                showError(e.message);
+            }
+        }
+
+        async function loadNext() {
+            setActive('next');
+            showLoading();
+            try {
+                const res = await fetch(`${API_URL}/next`);
+                const data = await res.json();
+
+                const photo = data.person.photoPath
+                    ? `http://localhost:5204${data.person.photoPath}`
+                    : 'https://via.placeholder.com/80/ecf0f1/95a5a6?text=?';
+
+                document.getElementById('result').innerHTML = `
+                        <div class="card">
+                            <img class="card-avatar" src="${photo}" onerror="this.src='https://via.placeholder.com/80/ecf0f1/95a5a6?text=?'">
+                            <div class="card-info">
+                                <div class="card-name">⭐ ${data.person.name}</div>
+                                <div class="card-birthdate">📅 ${new Date(data.person.birthDate).toLocaleDateString('ru-RU')}</div>
+                            </div>
+                            <div class="card-badge">🎂 через ${data.daysUntil} дн.</div>
+                        </div>
+                    `;
+            } catch (e) {
+                showError(e.message);
+            }
+        }
+
+        // ===== ДОБАВИТЬ =====
+        async function addPerson() {
+            const name = document.getElementById('newName').value.trim();
+            const date = document.getElementById('newBirthDate').value;
+
+            if (!name || !date) {
+                alert('❌ Заполните все поля!');
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        birthDate: new Date(date).toISOString()
+                    })
+                });
+
+                if (res.ok) {
+                    alert('✅ Именинник добавлен!');
+                    document.getElementById('newName').value = '';
+                    document.getElementById('newBirthDate').value = '';
+                    loadAll();
+                } else {
+                    const err = await res.text();
+                    alert('❌ Ошибка: ' + err);
+                }
+            } catch (e) {
+                alert('❌ Ошибка: ' + e.message);
+            }
+        }
+
+        // ===== ЗАГРУЗИТЬ ФОТО =====
+        async function uploadPhoto() {
+            const id = document.getElementById('photoPersonId').value;
+            const fileInput = document.getElementById('photoFile');
+            const file = fileInput.files[0];
+
+            if (!id || !file) {
+                alert('❌ Введите ID и выберите файл!');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch(`${API_URL}/${id}/photo`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('✅ Фото загружено!');
+                    fileInput.value = '';
+                    loadAll();
+                } else {
+                    const err = await res.text();
+                    alert('❌ Ошибка: ' + err);
+                }
+            } catch (e) {
+                alert('❌ Ошибка: ' + e.message);
+            }
+        }
+
+        // ===== УДАЛИТЬ =====
+        async function deletePerson(id) {
+            if (!confirm(`🗑️ Удалить именинника с ID ${id}?`)) return;
+
+            try {
+                const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    alert('✅ Удалено!');
+                    loadAll();
+                } else {
+                    alert('❌ Ошибка при удалении');
+                }
+            } catch (e) {
+                alert('❌ Ошибка: ' + e.message);
+            }
+        }
+
+        // ===== ОТРИСОВКА КАРТОЧЕК =====
+        function renderCards(persons) {
+            if (!persons || persons.length === 0) {
+                document.getElementById('result').innerHTML = `
+                        <div class="no-data">
+                            <span class="emoji-big">📭</span>
+                            Список пуст
+                        </div>
+                    `;
+                return;
+            }
+
+            let html = '';
+            persons.forEach(p => {
+                const birth = new Date(p.birthDate);
+                const photo = p.photoPath
+                    ? `http://localhost:5204${p.photoPath}`
+                    : 'https://via.placeholder.com/80/ecf0f1/95a5a6?text=?';
+
+                html += `
+                        <div class="card">
+                            <img class="card-avatar" src="${photo}" onerror="this.src='https://via.placeholder.com/80/ecf0f1/95a5a6?text=?'">
+                            <div class="card-info">
+                                <div class="card-name">${p.name}</div>
+                                <div class="card-birthdate">📅 ${birth.toLocaleDateString('ru-RU')}</div>
+                                <div class="card-id">ID: ${p.id}</div>
+                            </div>
+                            <button class="card-delete" onclick="deletePerson(${p.id})">🗑️</button>
+                        </div>
+                    `;
+            });
+
+            document.getElementById('result').innerHTML = html;
+        }
+
+        // ===== ВСПОМОГАТЕЛЬНЫЕ =====
+        function setActive(filter) {
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.nav button[data-filter="${filter}"]`)?.classList.add('active');
+        }
+
+        function showLoading() {
+            document.getElementById('result').innerHTML = `
+                    <div class="loading">
+                        <span class="emoji-big">⏳</span>
+                        Загрузка...
+                    </div>
+                `;
+        }
+
+        function showError(msg) {
+            document.getElementById('result').innerHTML = `
+                    <div class="error">
+                        <span class="emoji-big">❌</span>
+                        ${msg}
+                    </div>
+                `;
+        }
+
+        // ===== СТАРТ =====
+        loadAll();
+    </script>
+
+</body>
+</html>
